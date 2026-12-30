@@ -6,6 +6,7 @@
 - **Off-Limits Shared Boundaries**: `DB migrations / shared UI primitives / global auth / CONSTRAINTS.md / CI configs`
 - **Isolated Runtime Environment**: `PORT=<3101>  DATABASE_URL=<isolated test DB>`
 - **Commit Rule**: Commit only to `feat/<slug>`; **never auto-merge or push to `main`**
+- **Chronological DevNote**: Record completed work in `DevNote/YYYY-MM-DD-<slug>.md` (date-prefixed to avoid parallel merge conflicts while enforcing daily chronological tracking)
 
 ## Objectives & Public Seam Acceptance
 - [ ] Slice 1 → Verification:

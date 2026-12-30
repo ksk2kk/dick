@@ -193,10 +193,17 @@ def verify_stage_gate(project: Path, stage: int, allow_protected: bool, base_ref
         if not has_spec:
             return False, "Stage 2 requires `docs/SPEC.md` (or `SPEC.md` / `openspec/`) locking architecture & test seams."
 
+    if stage == 4:
+        devnote_dir = project / "DevNote"
+        daily_logs = sorted(devnote_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.md")) if devnote_dir.is_dir() else []
+        if not daily_logs:
+            today = datetime.date.today().isoformat()
+            return False, f"Stage 4 requires logging completed development work chronologically in `DevNote/{today}.md`."
+
     if stage == 5:
         if not (project / ".git").exists():
             return False, "Stage 5 requires an initialized git repository to run deterministic diff checks."
-        cmd = [sys.executable, str(FLOOR_GUARD), "--repo", str(project), "--base", base_ref]
+        cmd = [sys.executable, str(FLOOR_GUARD), "--repo", str(project), "--base", base_ref, "--require-devnote"]
         if allow_protected:
             cmd.append("--allow-protected")
         proc = subprocess.run(cmd, capture_output=True, text=True)

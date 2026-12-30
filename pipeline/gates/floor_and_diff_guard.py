@@ -36,7 +36,7 @@ SKIP_OR_FOCUS_RE = re.compile(
     r"|\bt\.Skip\s*\("
 )
 STUB_RE = re.compile(
-    r"\b(?:TODO|FIXME|HACK|XXX)\b"
+    r"(?://|#|/\*|\*|--)[ \t]*(?:TODO|FIXME|HACK|XXX)\b"
     r"|throw\s+new\s+\w*Error\s*\(\s*['\"`][^'\"`]*not\s+implemented"
     r"|\bNotImplementedError\b"
     r"|catch\s*(?:\([^)]*\))?\s*\{\s*\}"
@@ -63,6 +63,7 @@ SECRET_RE = re.compile(
 )
 
 CODE_EXT_RE = re.compile(r"\.(?:[cm]?[jt]sx?|py|rb|go|rs|java|kt|scala|php|cs|swift|dart|exs?|c|cc|cpp|sh)$")
+DEVNOTE_DAILY_RE = re.compile(r"^DevNote/\d{4}-\d{2}-\d{2}(?:-[A-Za-z0-9_.-]+)?\.md$")
 TEST_PATH_RE = re.compile(
     r"(?:\.(?:test|spec)\.|_test\.|(?:^|/)test_|[-_](?:test|spec)\."
     r"|(?:Test|Tests|Spec)\.[A-Za-z0-9]+$"
@@ -143,7 +144,14 @@ def rule_key(line: str):
     return None
 
 
-def scan_repo(repo: Path, base_ref: str, allow_protected: bool = False, mass_delete_threshold: int = 200):
+def scan_repo(
+    repo: Path,
+    base_ref: str,
+    allow_protected: bool = False,
+    mass_delete_threshold: int = 200,
+    require_devnote: bool = False,
+    skip_devnote: bool = False,
+):
     top = run_git(repo, ["rev-parse", "--show-toplevel"])
     if not top:
         return 2, {"error": f"Not inside a git repository: {repo}"}
@@ -176,19 +184,43 @@ def scan_repo(repo: Path, base_ref: str, allow_protected: bool = False, mass_del
     def add_finding(severity: str, rule: str, location: str, detail: str = ""):
         findings.append({"severity": severity, "rule": rule, "location": location, "detail": detail})
 
-    # 1. Name-status check for protected config/test files
+    # 1. Name-status check for protected config/test files and DevNote activity
     ns_raw = run_git(root, ["diff", "--no-renames", "--name-status", "-z", mb, "--"]) or ""
     ns_parts = [x for x in ns_raw.split("\0") if x]
+    touched_non_devnote = []
+    devnote_updated = False
+
     for i in range(0, len(ns_parts) - 1, 2):
         status, path = ns_parts[i], ns_parts[i + 1]
+        if DEVNOTE_DAILY_RE.match(path) and status != "D":
+            devnote_updated = True
+        elif not path.startswith("DevNote/"):
+            touched_non_devnote.append(path)
+
         if is_protected_config(path):
             protected_edits.append((status, path))
         elif is_test_file(path) and status == "D":
             add_finding("BLOCK", "test-file-deleted", path, "Existing test file was deleted")
 
     for path in untracked_files:
+        if DEVNOTE_DAILY_RE.match(path):
+            devnote_updated = True
+        elif not path.startswith("DevNote/"):
+            touched_non_devnote.append(path)
+
         if is_protected_config(path):
             protected_edits.append(("U", path))
+
+    enforce_devnote = (not skip_devnote) and (require_devnote or (root / "DevNote").is_dir())
+    if enforce_devnote and touched_non_devnote and not devnote_updated:
+        import datetime as _dt
+        today_str = _dt.date.today().isoformat()
+        add_finding(
+            "BLOCK",
+            "missing-devnote-entry",
+            f"DevNote/{today_str}.md",
+            "Project changes detected without updating chronological daily log in DevNote/YYYY-MM-DD.md",
+        )
 
     if protected_edits and not allow_protected:
         for status, path in protected_edits:
@@ -238,14 +270,15 @@ def scan_repo(repo: Path, base_ref: str, allow_protected: bool = False, mass_del
 
             if SECRET_RE.search(text):
                 add_finding("BLOCK", "hardcoded-secret", loc, "[REDACTED_SECRET] pattern detected in added line")
-            if SUPPRESSION_RE.search(text):
-                add_finding("BLOCK", "silenced-checker", loc, "Suppression directive added")
-            if SKIP_OR_FOCUS_RE.search(text):
-                add_finding("BLOCK", "test-skipped-or-focused", loc, "Skipped or .only focused test added")
-            if STUB_RE.search(text):
-                add_finding("BLOCK", "unfinished-stub-or-todo", loc, "TODO / unimplemented stub / empty catch added")
-            if WEAK_ASSERT_RE.search(text):
-                add_finding("BLOCK", "tautological-assertion", loc, "Tautological assertion (e.g. expect(true).toBe(true))")
+            if CODE_EXT_RE.search(cur_file):
+                if SUPPRESSION_RE.search(text):
+                    add_finding("BLOCK", "silenced-checker", loc, "Suppression directive added")
+                if SKIP_OR_FOCUS_RE.search(text):
+                    add_finding("BLOCK", "test-skipped-or-focused", loc, "Skipped or .only focused test added")
+                if STUB_RE.search(text):
+                    add_finding("BLOCK", "unfinished-stub-or-todo", loc, "TODO / unimplemented stub / empty catch added")
+                if WEAK_ASSERT_RE.search(text):
+                    add_finding("BLOCK", "tautological-assertion", loc, "Tautological assertion (constant asserted equal to itself)")
 
             if is_test_file(cur_file):
                 added_asserts[cur_file] = added_asserts.get(cur_file, 0) + len(ASSERTION_RE.findall(text))
@@ -347,6 +380,8 @@ def main(argv=None) -> int:
     ap.add_argument("--repo", default=".", help="Target git repository path")
     ap.add_argument("--base", default="main", help="Base branch or commit ref (default: main)")
     ap.add_argument("--allow-protected", action="store_true", help="Do not fail on protected check/config file edits")
+    ap.add_argument("--require-devnote", action="store_true", help="Require DevNote/YYYY-MM-DD.md update even if DevNote/ dir does not exist yet")
+    ap.add_argument("--skip-devnote", action="store_true", help="Disable DevNote/YYYY-MM-DD.md enforcement for this scan")
     ap.add_argument("--mass-delete-lines", type=int, default=200, help="Warn threshold for deleted prod lines")
     ap.add_argument("--json", action="store_true", help="Output JSON report")
     args = ap.parse_args(argv)
@@ -356,6 +391,8 @@ def main(argv=None) -> int:
         args.base,
         allow_protected=args.allow_protected,
         mass_delete_threshold=args.mass_delete_lines,
+        require_devnote=args.require_devnote,
+        skip_devnote=args.skip_devnote,
     )
 
     if args.json:

@@ -64,6 +64,7 @@ flowchart TD
 - **Agent 自动动作**：
   1. 每行代码先过 `ponytail` 6 问减法漏斗，**绝不省掉信任边界校验、支付幂等键、错误处理、安全与可访问性**。
   2. 只在公共 Seam 做一次一测垂直切片 `Red → Green`（禁 mock 内部私有模块，禁同义反复假断言）。高危设计中途剥离结论拉独立只读子 Agent 证伪挑刺（≤3 轮）；多分支并行收尾必跑 `worktree_merge_verify.py` 串行合入集成分支验证。
+  3. **强制 `/DevNote` 时间轴日志**：每次开发完工必须在根目录 `DevNote/YYYY-MM-DD.md`（并行分支可用 `DevNote/YYYY-MM-DD-<分支>.md`）追加 `### HH:MM — <标题>` 记录当日工作与验证证据（漏写将在 Stage 5 被 `floor_and_diff_guard.py` 硬拦截）。
 - **流转**：完成后自动直通 Stage 5。
 
 ### Stage 5：确定性反偷懒硬拦截

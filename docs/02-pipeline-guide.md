@@ -64,6 +64,7 @@ flowchart TD
 - **What the Agent Does**:
   1. Passes every edit through `ponytail`'s 6-step subtraction funnel without cutting boundary validation, payment idempotency, error handling, security, or accessibility.
   2. Executes vertical-slice `Red → Green` strictly at agreed Public Seams; stress-tests high-stakes auth/payment/concurrency decisions via fresh-context adversarial doubt review (≤3 cycles); integrates parallel worktrees sequentially via `worktree_merge_verify.py`.
+  3. **Chronological `/DevNote` Logging**: Appends a timestamped entry (`### HH:MM — <Title>`) to `DevNote/YYYY-MM-DD.md` (or `DevNote/YYYY-MM-DD-<slug>.md` in parallel worktrees) documenting what changed, trade-offs, verification exit codes, and next items (`floor_and_diff_guard.py` blocks Stage 5 if omitted).
 - **Transition**: Auto-advances directly into Stage 5.
 
 ### Stage 5: Deterministic Anti-Slop Hard Gate

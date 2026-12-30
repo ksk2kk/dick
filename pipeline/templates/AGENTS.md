@@ -13,6 +13,7 @@
 - Before claiming work is "done", "fixed", or "ready", you **must run the verification commands above in the current turn and include the real exit codes and output**. Phrases like "should work now" or "I'm confident" do not count.
 - Reconcile line-by-line against the task's Spec / Ticket and explicitly list any unfinished or `UNKNOWN` items.
 - Every bug fix requires a regression test at a public seam proven via **Red-Green-Revert**: passes with fix → **must fail** when fix is reverted → passes when restored (`bash scripts/verify_regression.sh`).
+- **Mandatory Chronological `/DevNote` Log**: Upon finishing every development task, slice, or bug fix, append a timestamped entry (`### HH:MM — <Title>`) to `DevNote/YYYY-MM-DD.md` (or `DevNote/YYYY-MM-DD-<slug>.md` in parallel worktrees) recording what changed, key decisions, verification commands/exit codes, and open items. `floor_and_diff_guard.py` blocks completion if `DevNote/` is not updated.
 
 ## 3. Minimal Coding Funnel (Ponytail + Real)
 1. Does it need to exist at all?

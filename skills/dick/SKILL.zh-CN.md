@@ -74,14 +74,15 @@
 - **执行动作**：
   1. 写每行代码前过 `ponytail` 漏斗（需不需要 → 仓库已有 → 标准库/原生 → 已装包 → 最小代码，**绝不省边界校验、支付幂等键、错误处理、安全与可访问性**）。
   2. 只在公共 Seam 做一次一测垂直 `Red → Green`（禁 mock 内部私有模块，禁同义反复假断言）。高危设计中途剥离结论喂 `Artifact + Contract` 证伪挑刺（≤3 轮）；遇祖传高耦合雷区记 `SHIT.md`。
-  3. 多张无冲突独立工单可用 Git Worktree 并行（过夜托管用 `real_sleep` 或 [`frankbria/ralph-claude-code`](https://github.com/frankbria/ralph-claude-code/tree/02d7609eeaf78c924fd36fd0dd5ee6aea8fb39ea)，设时间/花费/轮数上限，禁直合 `main`），收尾跑 `python3 scripts/worktree_merge_verify.py` 串行合入集成分支验证，通过后 `dick_state.py advance <dir> --stage 4`，**自动直通 Stage 5**。
+  3. 多张无冲突独立工单可用 Git Worktree 并行（过夜托管用 `real_sleep` 或 [`frankbria/ralph-claude-code`](https://github.com/frankbria/ralph-claude-code/tree/02d7609eeaf78c924fd36fd0dd5ee6aea8fb39ea)，设时间/花费/轮数上限，禁直合 `main`），收尾跑 `python3 scripts/worktree_merge_verify.py` 串行合入集成分支验证。
+  4. **强制每日时间轴日志（`/DevNote`）**：每次开发完工、完成切片或修完 Bug，**必须**在项目根目录 `DevNote/YYYY-MM-DD.md`（并行 Worktree 可写 `DevNote/YYYY-MM-DD-<分支>.md`）按时间顺序追加 `### HH:MM — <标题>`（记录完成了什么、关键决策、验证命令与退出码、下一步）。完成后执行 `dick_state.py advance <dir> --stage 4`，**自动直通 Stage 5**。
 
 ### Stage 5 · 确定性反偷懒硬拦截（Deterministic Anti-Slop Gate）
 - **按需引用**：
   - [`obra/superpowers`](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195)（MIT，**仅单点读取** `verification-before-completion`）
 - **执行动作（全自动退出码审判）**：
   1. 当前回合真实运行项目的完整 `typecheck + lint + test + build`。
-  2. 运行 `<DICK_HOME>/dick-pipe gate <项目目录> --base main`（静态拦截 `@ts-ignore`/`eslint-disable`/`.skip`/`.only`/删测试/断言净减少/`TODO`/密钥泄露/私调 `CONSTRAINTS.md`/伪装 Commit）。
+  2. 运行 `<DICK_HOME>/dick-pipe gate <项目目录> --base main`（静态拦截 `@ts-ignore`/`eslint-disable`/`.skip`/`.only`/删测试/断言净减少/`TODO`/密钥泄露/私调 `CONSTRAINTS.md`/漏写 `DevNote/YYYY-MM-DD.md`/伪装 Commit）。
   3. 若含 Bug 修复，运行 `bash scripts/verify_regression.sh`（证明撤掉修复后测试必红）。
   4. 运行 `dick_state.py advance <dir> --stage 5`（内部强制复核 `floor_and_diff_guard.py` 退出码 `0`），**自动直通 Stage 6**。
 

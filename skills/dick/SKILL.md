@@ -87,14 +87,15 @@ Let `<SKILL_DIR>` be the directory containing this `SKILL.md` (even when mounted
 - **Actions**:
   1. Pass every change through `ponytail` (need to exist? → reuse codebase → stdlib/platform → installed dep → smallest diff; **never cut trust-boundary validation, payment idempotency, error handling, security, or accessibility**).
   2. Run vertical-slice `Red → Green` strictly at agreed Public Seams (never mock internal collaborators; never write tautological assertions). On high-stakes decisions, run adversarial fresh-context review on `ARTIFACT + CONTRACT` (≤3 rounds). Record fragile legacy zones in `SHIT.md`.
-  3. For ≥3 non-overlapping tickets, isolate parallel Git Worktrees via `docs/WORKTREE_TASK.md` (for overnight runs use `real_sleep` or [`frankbria/ralph-claude-code`](https://github.com/frankbria/ralph-claude-code/tree/02d7609eeaf78c924fd36fd0dd5ee6aea8fb39ea) with strict time/cost/turn caps; never auto-merge `main`), then verify combined compilation & tests via `python3 scripts/worktree_merge_verify.py`. Run `dick_state.py advance <dir> --stage 4` and **auto-advance to Stage 5**.
+  3. For ≥3 non-overlapping tickets, isolate parallel Git Worktrees via `docs/WORKTREE_TASK.md` (for overnight runs use `real_sleep` or [`frankbria/ralph-claude-code`](https://github.com/frankbria/ralph-claude-code/tree/02d7609eeaf78c924fd36fd0dd5ee6aea8fb39ea) with strict time/cost/turn caps; never auto-merge `main`), then verify combined compilation & tests via `python3 scripts/worktree_merge_verify.py`.
+  4. **Mandatory Chronological `/DevNote` Log**: Upon finishing every development session, slice, or bug fix, append a timestamped entry (`### HH:MM — <Title>`) to `<dir>/DevNote/YYYY-MM-DD.md` (or `DevNote/YYYY-MM-DD-<slug>.md` in parallel worktrees) recording what changed, key trade-offs, verification commands/exit codes, and next items. Run `dick_state.py advance <dir> --stage 4` and **auto-advance to Stage 5**.
 
 ### Stage 5 · Deterministic Anti-Slop Hard Gate
 - **Load On-Demand**:
   - [`obra/superpowers`](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) (MIT — read **only** `verification-before-completion`)
 - **Actions (100% Automated Exit-Code Enforcement)**:
   1. Execute fresh `typecheck + lint + test + build` in the current turn.
-  2. Run `<DICK_HOME>/dick-pipe gate <dir> --base main` (blocks `@ts-ignore`/`eslint-disable`/`.skip`/`.only`, deleted tests, assertion drops, `TODO`s, leaked secrets, loosened `CONSTRAINTS.md`, and disguised commits).
+  2. Run `<DICK_HOME>/dick-pipe gate <dir> --base main` (blocks `@ts-ignore`/`eslint-disable`/`.skip`/`.only`, deleted tests, assertion drops, `TODO`s, leaked secrets, loosened `CONSTRAINTS.md`, missing `DevNote/YYYY-MM-DD.md` daily logs, and disguised commits).
   3. For any bug fix, run `bash scripts/verify_regression.sh` to prove reverting the fix breaks the test.
   4. Run `dick_state.py advance <dir> --stage 5` (which re-runs `floor_and_diff_guard.py` internally and blocks on non-zero exit), then **auto-advance to Stage 6**.
 

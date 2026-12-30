@@ -13,6 +13,7 @@
 - 声明“已完成 / 已修好 / 可以上线”前，**必须在当前回合重新跑完上述验证命令并贴出真实退出码与输出**。“Should work now / 应该好了”一律视为未完成。
 - 逐条核对本次任务的 Spec / Ticket，如实列出未完成项与 `UNKNOWN` 项。
 - 修 Bug 必须补公共接口层（Seam）的回归测试，并满足 **Red-Green-Revert**：带修复通过 → 撤掉修复必失败 → 恢复修复通过（`bash scripts/verify_regression.sh`）。
+- **强制每日开发日志（`/DevNote`）**：每次开发、修 Bug 或切片完成后，**必须**在根目录 `DevNote/YYYY-MM-DD.md`（并行 Worktree 可用 `DevNote/YYYY-MM-DD-<分支>.md`）按时间顺序追加 `### HH:MM — <标题>` 记录（完成了什么、关键取舍、验证命令与退出码、下一步）。未更新 `DevNote/` 将被 `floor_and_diff_guard.py` 直接拦截。
 
 ## 3. 编码极简顺序（Ponytail + Real）
 1. 先问：这东西真需要存在吗？

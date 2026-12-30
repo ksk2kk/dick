@@ -8,6 +8,7 @@ Last reviewed: 2026-12-30 by @owner
 - No unimplemented stubs: `throw new Error("Not implemented")`, `NotImplementedError`, empty `catch {}`, `TODO` in shipped paths
 - No skipped, `.only`-focused, or deleted tests; no net assertion drop in existing test files
 - No secrets or credentials in source, config, or logs
+- Every completed code/project change must append a timestamped chronological entry to `DevNote/YYYY-MM-DD.md` (or `DevNote/YYYY-MM-DD-<slug>.md` in parallel worktrees)
 - This file, lint configs, CI workflows, and Stop hooks must never be weakened to make a change pass
 
 ## Enforced with numbers

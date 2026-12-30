@@ -104,8 +104,8 @@ STAGES = [
             "addyosmani/agent-skills (`doubt-driven-development`)",
             "ksk2kk/real (`SHIT.md`, `real_sleep`)",
         ],
-        "flow": "Apply ponytail 6-step subtraction funnel -> vertical-slice Red->Green strictly at agreed public Seams -> adversarial doubt review on high-stakes logic -> sequential worktree_merge_verify.py integration.",
-        "gate": "All vertical slices implemented and committed; auto-advances to Stage 5.",
+        "flow": "Apply ponytail 6-step subtraction funnel -> vertical-slice Red->Green strictly at agreed public Seams -> adversarial doubt review on high-stakes logic -> log timestamped daily progress in DevNote/YYYY-MM-DD.md -> sequential worktree_merge_verify.py integration.",
+        "gate": "All vertical slices implemented, committed, and logged in DevNote/YYYY-MM-DD.md; auto-advances to Stage 5.",
     },
     {
         "stage": 5,
@@ -114,7 +114,7 @@ STAGES = [
             "obra/superpowers (`verification-before-completion`)",
             "addyosmani/agent-skills (`floor-guard` contract -> `floor_and_diff_guard.py`)",
         ],
-        "flow": "Run fresh typecheck/lint/test/build in current turn + dick-pipe gate scanning for suppressions, skipped tests, assertion drops, TODOs, secrets, and disguised commits + Red-Green-Revert proof for bug fixes.",
+        "flow": "Run fresh typecheck/lint/test/build in current turn + dick-pipe gate scanning for suppressions, skipped tests, assertion drops, TODOs, secrets, missing DevNote/YYYY-MM-DD.md updates, and disguised commits + Red-Green-Revert proof for bug fixes.",
         "gate": "dick_state.py mechanically verifies floor_and_diff_guard.py exits 0; auto-advances to Stage 6.",
     },
     {
@@ -298,8 +298,10 @@ def cmd_bootstrap(args) -> int:
     target.mkdir(parents=True, exist_ok=True)
     scripts_dir = target / "scripts"
     docs_dir = target / "docs"
+    devnote_dir = target / "DevNote"
     scripts_dir.mkdir(exist_ok=True)
     docs_dir.mkdir(exist_ok=True)
+    devnote_dir.mkdir(exist_ok=True)
 
     suffix = ".zh-CN.md" if args.lang == "zh-CN" else ".md"
     copies = [
@@ -307,6 +309,7 @@ def cmd_bootstrap(args) -> int:
         (TEMPLATES_DIR / "CLAUDE.md", target / "CLAUDE.md"),
         (TEMPLATES_DIR / "CONSTRAINTS.md", target / "CONSTRAINTS.md"),
         (TEMPLATES_DIR / ".worktreeinclude", target / ".worktreeinclude"),
+        (TEMPLATES_DIR / f"DEVNOTE_README{suffix}", devnote_dir / "README.md"),
         (TEMPLATES_DIR / f"FRONTEND_BRIEF{suffix}", docs_dir / "FRONTEND_BRIEF.md"),
         (TEMPLATES_DIR / f"WORKTREE_TASK{suffix}", docs_dir / "WORKTREE_TASK.md"),
         (GATES_DIR / "floor_and_diff_guard.py", scripts_dir / "floor_and_diff_guard.py"),
