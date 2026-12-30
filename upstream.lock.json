@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pinned_at": "2026-12-30",
-  "description": "Canonical GitHub repository anchors (URL + verified commit SHA + license + cherry-picked skill subpaths) for the /dick 1-to-8 pipeline. All pipeline-core upstreams are permissive MIT or Apache-2.0.",
+  "description": "Canonical GitHub repository anchors (URL + verified 40-char commit SHA + SPDX license + selected skill subpaths) for the /dick 1-to-8 Idea-to-Money pipeline. All pipeline-core upstreams are permissive MIT or Apache-2.0.",
   "repositories": [
     {
       "slug": "whawkinsiv/solo-founder-skills",
@@ -13,7 +13,7 @@
       "category": "05-launch-and-growth",
       "role": "pipeline-core",
       "stages": [1, 3, 6, 7, 8],
-      "contribution": "14维产品形态裁决(is-this-an-app)、需求验证(validate)、定价(pricing)、真卡收退款与备份恢复上线死线(go-live)、双号隔离(secure)、前10单获客(first-customers)",
+      "contribution": "14-dimension product form matrix (is-this-an-app), demand validation (validate), pricing, go-live real-card payment/refund & backup-restore checklist, two-account isolation (secure), and manual first-10-customers playbook (first-customers)",
       "skills": [
         {"name": "is-this-an-app", "subpath": "skills/is-this-an-app", "stages": "Stage 1"},
         {"name": "validate", "subpath": "skills/validate", "stages": "Stage 1"},
@@ -34,7 +34,7 @@
       "category": "01-core",
       "role": "pipeline-core",
       "stages": [2, 4, 7],
-      "contribution": "设计树Frontier逐轮拷问(grill-with-docs/grilling)、领域建模(domain-modeling)、公共接缝Spec与垂直切片工单(to-spec/to-tickets)、接缝TDD(implement/tdd)、规范+Spec双轴盲审(code-review)",
+      "contribution": "Design-tree frontier interviews (grill-with-docs/grilling), bounded-context domain modeling, public-seam specs & vertical tracer-bullet tickets (to-spec/to-tickets), seam-only TDD (implement/tdd), and parallel two-axis Standards + Spec blind review (code-review)",
       "skills": [
         {"name": "grill-with-docs", "subpath": "skills/engineering/grill-with-docs", "stages": "Stage 2"},
         {"name": "grilling", "subpath": "skills/productivity/grilling", "stages": "Stage 2"},
@@ -56,7 +56,7 @@
       "category": "04-spec-driven",
       "role": "pipeline-core",
       "stages": [2, 4, 5],
-      "contribution": "存量成熟项目的轻量规格变更流(proposal/specs/design/tasks)与严格的规划期零代码修改边界",
+      "contribution": "Lightweight change specification workflow (proposal/specs/design/tasks) for brownfield repositories with a strict zero-code planning boundary",
       "skills": [
         {"name": "openspec-propose", "subpath": "skills/openspec-propose", "stages": "Stage 2"},
         {"name": "openspec-apply-change", "subpath": "skills/openspec-apply-change", "stages": "Stage 4"},
@@ -73,7 +73,7 @@
       "category": "03-anti-slop-engineering",
       "role": "pipeline-core",
       "stages": [2, 4, 5, 6],
-      "contribution": "量化CONSTRAINTS.md契约、Floor Guard防偷降标准、Ratchets棘轮机制、剥离作者推理的中途证伪审查(doubt-driven-development)、DevTools真浏览器测试",
+      "contribution": "Written quality contracts (CONSTRAINTS.md), Floor Guard anti-weakening checks, non-regression Ratchets, fresh-context adversarial in-flight review (doubt-driven-development), and DevTools browser verification",
       "skills": [
         {"name": "constraint-driven-development", "subpath": "skills/constraint-driven-development", "stages": "Stage 2/5"},
         {"name": "doubt-driven-development", "subpath": "skills/doubt-driven-development", "stages": "Stage 4"},
@@ -90,7 +90,7 @@
       "category": "01-core",
       "role": "pipeline-core",
       "stages": [2, 3, 4, 7, 8],
-      "contribution": "证据优先工程纪律、前端全量交互盘点防假按钮、SHIT.md雷区台账、real_sleep托管、real ship红蓝双队只读上线门禁、real audit确定性安全扫描",
+      "contribution": "Evidence-first engineering hygiene, full UI interaction inventory against dead buttons, SHIT.md legacy hazard ledger, real_sleep bounded handoff, real ship parallel Red/Blue pre-prod gate, and real audit deterministic static scanner",
       "skills": [
         {"name": "real", "subpath": "skills/real", "stages": "Stage 2/3/4/7/8"}
       ]
@@ -105,14 +105,14 @@
       "category": "02-frontend-design",
       "role": "pipeline-core",
       "stages": [3, 6],
-      "contribution": "16条反AI默认审美硬底线(The Floor)、50套主题发牌、强制真实素材、首屏先行冷审(Hero First)与8宽度sloplint --render检查",
+      "contribution": "16 non-waivable anti-slop Floor rules, 50 dealt themes, mandatory real material intake, Hero-first screenshot review, and multi-width sloplint --render verification",
       "skills": [
         {"name": "hallmark", "subpath": "skills/hallmark", "stages": "Stage 3/6"}
       ]
     },
     {
       "slug": "alchaincyf/huashu-design",
-      "author": "花叔 (@alchaincyf)",
+      "author": "Huashu (@alchaincyf)",
       "url": "https://github.com/alchaincyf/huashu-design",
       "git_url": "https://github.com/alchaincyf/huashu-design.git",
       "commit": "186aea4961e30b8104580717fddaa034828336b8",
@@ -120,7 +120,7 @@
       "category": "02-frontend-design",
       "role": "pipeline-core",
       "stages": [3, 8],
-      "contribution": "中文三方向真稿门（拒绝盲选风格）、事实与真品牌资产窄桥、polish.py逐屏原尺寸看图打磨与网页/原型/PPTX/图文多媒介交付",
+      "contribution": "3-direction visual comp gate (no blind style picking), verified product facts & real brand assets protocol, polish.py per-screen visual critique across web, app prototypes, decks, and social graphics",
       "skills": [
         {"name": "huashu-design", "subpath": ".", "stages": "Stage 3/8"}
       ]
@@ -135,7 +135,7 @@
       "category": "01-core",
       "role": "pipeline-core",
       "stages": [3, 6],
-      "contribution": "四表面模式(Persuade/Operate/Read/Experience)、63条确定性反AI味扫描及 shape/audit/critique/harden/polish 前端打磨体系",
+      "contribution": "Four surface modes (Persuade/Operate/Read/Experience), 63 deterministic anti-AI-slop rules, and the shape/audit/critique/harden/polish UI refinement vocabulary",
       "skills": [
         {"name": "impeccable", "subpath": "plugin/skills/impeccable", "stages": "Stage 3/6"}
       ]
@@ -150,7 +150,7 @@
       "category": "02-frontend-design",
       "role": "pipeline-core",
       "stages": [3, 6],
-      "contribution": "仅引用其独立Apache-2.0授权的 frontend-design（生成式排版去模板化）与 webapp-testing（Playwright双服务托管实测）两个子目录",
+      "contribution": "References only the standalone Apache-2.0 licensed skills/frontend-design (de-templating default LLM aesthetics) and skills/webapp-testing (Playwright multi-server lifecycle testing)",
       "skills": [
         {"name": "frontend-design", "subpath": "skills/frontend-design", "stages": "Stage 3"},
         {"name": "webapp-testing", "subpath": "skills/webapp-testing", "stages": "Stage 6"}
@@ -166,7 +166,7 @@
       "category": "03-anti-slop-engineering",
       "role": "pipeline-core",
       "stages": [4, 7],
-      "contribution": "最懒资深工程师6层减法漏斗（先问需不需要->复用仓库->标准库->已装包->最小Diff，绝不砍边界校验与安全）及 ponytail-review",
+      "contribution": "Lazy senior developer 6-step subtraction funnel (need to exist? -> reuse codebase -> stdlib/platform -> installed dep -> smallest diff, without cutting validation or security) and ponytail-review",
       "skills": [
         {"name": "ponytail", "subpath": "skills/ponytail", "stages": "Stage 4"},
         {"name": "ponytail-review", "subpath": "skills/ponytail-review", "stages": "Stage 7"}
@@ -182,7 +182,7 @@
       "category": "03-anti-slop-engineering",
       "role": "pipeline-core",
       "stages": [5],
-      "contribution": "仅单点摘取 verification-before-completion 完成证据铁律（无本轮新鲜命令输出严禁声称完成）与借口粉碎表",
+      "contribution": "Surgically references only verification-before-completion ('NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE' iron law and rationalization table)",
       "skills": [
         {"name": "verification-before-completion", "subpath": "skills/verification-before-completion", "stages": "Stage 5"}
       ]
@@ -197,7 +197,7 @@
       "category": "03-anti-slop-engineering",
       "role": "pipeline-core",
       "stages": [6],
-      "contribution": "ce-dogfood Diff作用域真浏览器端到端走查、自动小修补回归测，以及“浏览器绿但单测红=未就绪”放行准则",
+      "contribution": "ce-dogfood diff-scoped real-browser user-flow QA, autonomous micro-fix + regression test loop, and the 'green browser over red test suite = not-ready' verdict rule",
       "skills": [
         {"name": "ce-dogfood", "subpath": "skills/ce-dogfood", "stages": "Stage 6"}
       ]
@@ -212,7 +212,7 @@
       "category": "05-launch-and-growth",
       "role": "pipeline-core",
       "stages": [8],
-      "contribution": "product-marketing共享定位底稿及 copywriting / cro / ai-seo / launch 产品上线获客与转化优化体系",
+      "contribution": "Shared product-marketing positioning context plus copywriting, CRO, AI-SEO, and launch playbooks for post-deploy customer acquisition",
       "skills": [
         {"name": "product-marketing", "subpath": "skills/product-marketing", "stages": "Stage 8"},
         {"name": "launch", "subpath": "skills/launch", "stages": "Stage 8"},
@@ -231,7 +231,7 @@
       "category": "03-anti-slop-engineering",
       "role": "ecosystem-optional",
       "stages": [7],
-      "contribution": "Claude Code 与 Codex 跨厂商审 Diff 插件（/codex:review 与 /codex:adversarial-review）",
+      "contribution": "Cross-vendor read-only Codex review (/codex:review and /codex:adversarial-review) inside Claude Code",
       "skills": []
     },
     {
@@ -244,7 +244,7 @@
       "category": "06-multi-agent-and-loops",
       "role": "ecosystem-optional",
       "stages": [4],
-      "contribution": "带双条件退出检测、每小时限流、熔断器与沙箱成本上限的 Ralph 单任务干净上下文自治循环",
+      "contribution": "Bounded single-ticket fresh-context autonomous loop with dual-condition exit detection, circuit breaker, and sandbox cost caps",
       "skills": []
     },
     {
@@ -257,7 +257,7 @@
       "category": "03-anti-slop-engineering",
       "role": "ecosystem-optional",
       "stages": [1, 7],
-      "contribution": "/office-hours 零代码产品诊断门禁与 /review 实证触发路径CRITICAL硬阻断设计参考",
+      "contribution": "Zero-code /office-hours product diagnostic gate and trace-verified CRITICAL blocking /review patterns",
       "skills": []
     },
     {
@@ -270,7 +270,7 @@
       "category": "04-spec-driven",
       "role": "ecosystem-optional",
       "stages": [2],
-      "contribution": "规格驱动工具包(constitution -> specify -> plan -> tasks)可选参考",
+      "contribution": "Optional spec-driven development toolkit (constitution -> specify -> plan -> tasks)",
       "skills": []
     },
     {
@@ -283,7 +283,7 @@
       "category": "02-frontend-design",
       "role": "ecosystem-optional",
       "stages": [3],
-      "contribution": "前端审美与文案品味备选包",
+      "contribution": "Optional frontend art direction and taste copywriting reference",
       "skills": []
     },
     {
@@ -296,7 +296,7 @@
       "category": "06-multi-agent-and-loops",
       "role": "ecosystem-optional",
       "stages": [4],
-      "contribution": "多 Agent 并行工作区编排客户端",
+      "contribution": "Multi-agent parallel workspace orchestrator",
       "skills": []
     },
     {
@@ -309,7 +309,7 @@
       "category": "06-multi-agent-and-loops",
       "role": "ecosystem-optional",
       "stages": [4],
-      "contribution": "多 Agent 协作编码客户端",
+      "contribution": "Collaborative multi-agent coding client",
       "skills": []
     },
     {
@@ -322,7 +322,7 @@
       "category": "06-multi-agent-and-loops",
       "role": "ecosystem-optional",
       "stages": [2, 4],
-      "contribution": "面向 Coding Agent 的图结构任务记忆存储",
+      "contribution": "Graph-structured task memory store for coding agents",
       "skills": []
     },
     {
@@ -335,7 +335,7 @@
       "category": "06-multi-agent-and-loops",
       "role": "ecosystem-optional",
       "stages": [4],
-      "contribution": "多 Coding Agent 并行桌面运行环境",
+      "contribution": "Open-source desktop environment for parallel coding agents",
       "skills": []
     },
     {
@@ -348,7 +348,7 @@
       "category": "06-multi-agent-and-loops",
       "role": "ecosystem-optional",
       "stages": [4],
-      "contribution": "多会话 Agent 规划与知识管理客户端（原 Crystal）",
+      "contribution": "Multi-session agent planning and knowledge workspace (formerly Crystal)",
       "skills": []
     }
   ]

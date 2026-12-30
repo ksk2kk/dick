@@ -1,3 +1,5 @@
+[English](./02-pipeline-guide.md) · **简体中文**
+
 # `/dick` 超级 Skill：从想法到挣钱的 1→8 全自动串联手册
 
 > **核心机制**：用户只输入 **`/dick <一句话想法>`**。Agent 仅挂载唯一总控 [`skills/dick/SKILL.md`](../skills/dick/SKILL.md)，由确定性状态机 [`dick_state.py`](../skills/dick/scripts/dick_state.py) 读取 [`upstream.lock.json`](../upstream.lock.json)，在每个阶段**渐进式按需引用**本地已同步的上游开源 `SKILL.md`（及对应 GitHub Commit 锚定链接）——平时零上下文污染，全程只停 **4 次人类拍板点**，其余环节靠退出码自动闯关直达收钱。

@@ -44,44 +44,44 @@ def build_skill_lookup() -> dict:
 
 STAGE_META = {
     1: {
-        "title": "意图诊断、商业变现与产品形态裁决",
+        "title": "Idea Triage, Monetization & Product Form Decision",
         "skill_names": ["is-this-an-app", "validate", "pricing"],
         "required_files": [".dick/01-product-brief.md"],
     },
     2: {
-        "title": "深度拷问、领域建模、架构 Spec 与量化约束底座",
+        "title": "Design-Tree Grilling, Domain Modeling, Spec & Quality Constraints",
         "skill_names": ["grill-with-docs", "to-spec", "to-tickets", "openspec-propose", "constraint-driven-development", "real"],
         "required_files": ["AGENTS.md", "CONSTRAINTS.md"],
     },
     3: {
-        "title": "前端视觉定向、真素材盘点与首屏冷审",
+        "title": "Frontend Visual Direction, Real Assets & Hero Review",
         "skill_names": ["hallmark", "huashu-design", "impeccable", "frontend-design"],
         "required_files": ["docs/FRONTEND_BRIEF.md"],
         "ui_only": True,
     },
     4: {
-        "title": "极简架构编码、公共接缝 TDD 与多 Worktree 并行建造",
+        "title": "Minimal Coding, Public-Seam TDD & Parallel Worktree Build",
         "skill_names": ["ponytail", "implement", "tdd", "doubt-driven-development"],
         "required_files": [],
     },
     5: {
-        "title": "确定性反偷懒硬拦截（Floor Guard + 新鲜验证证据）",
+        "title": "Deterministic Anti-Slop Hard Gate (Floor Guard + Fresh Evidence)",
         "skill_names": ["verification-before-completion"],
         "required_files": [],
     },
     6: {
-        "title": "前端反 AI 味精修与真浏览器狗粮验收",
+        "title": "Anti-AI-Slop UI Hardening & Real-Browser Dogfooding",
         "skill_names": ["impeccable", "ce-dogfood", "browser-testing-with-devtools", "webapp-testing"],
         "required_files": [".dick/06-dogfood-report.md"],
         "ui_only": True,
     },
     7: {
-        "title": "双轴盲审、红蓝门禁与真卡收款上线核验",
+        "title": "Two-Axis Blind Review, Red/Blue Gate & Real-Card Go-Live Check",
         "skill_names": ["code-review", "real", "go-live", "secure"],
         "required_files": [".dick/07-ship-gate.md"],
     },
     8: {
-        "title": "赚钱闭环：产品定位、CRO转化、前 10 个付费客户与抗腐化",
+        "title": "Monetization Loop: Positioning, CRO & First 10 Paying Customers",
         "skill_names": ["product-marketing", "first-customers", "copywriting", "cro", "ai-seo", "launch"],
         "required_files": [".agents/product-marketing.md", ".dick/08-money-playbook.md"],
     },
@@ -118,25 +118,25 @@ def print_active_guidance(state: dict):
     print(f"    Pipeline CLI : {DICK_PIPE}")
     for n in range(1, 9):
         st = state["stages"][str(n)]["status"]
-        icon = "✅" if st == "done" else ("⏭️" if st == "skipped" else ("👉" if n == cur else "⏳"))
-        print(f"  {icon} Stage {n}: {STAGE_META[n]['title']} [{st.upper()}]")
+        icon = "[DONE]" if st == "done" else ("[SKIP]" if st == "skipped" else ("[NEXT]" if n == cur else "[WAIT]"))
+        print(f"  {icon:6s} Stage {n}: {STAGE_META[n]['title']}")
 
     if cur <= 8:
         meta = STAGE_META[cur]
-        print(f"\n>>> 当前执行 Stage {cur}: {meta['title']}")
-        print("    按需只读以下锚定子 Skill（勿加载其他阶段）：")
+        print(f"\n>>> Active Stage {cur}: {meta['title']}")
+        print("    Load ONLY these anchored sub-skills on demand (do NOT pre-load future stages):")
         for name in meta["skill_names"]:
             info = lookup.get(name)
             if not info:
                 continue
-            loc = str(info["local"]) if info["local"].exists() else f"[未同步本地缓存，先运行 `{DICK_PIPE} sync`]"
+            loc = str(info["local"]) if info["local"].exists() else f"[Not cached locally yet; run `{DICK_PIPE} sync`]"
             print(f"      - {name} ({info['repo']})")
             print(f"        Local : {loc}")
             print(f"        GitHub: {info['github']}")
         if meta["required_files"]:
-            print(f"    本阶段准出必落盘文件：{', '.join(meta['required_files'])}")
+            print(f"    Required stage deliverables: {', '.join(meta['required_files'])}")
     else:
-        print("\n🎉 Stage 1→8 全链路已通关！进入持续获客与每周 `real audit` 运营循环。")
+        print("\n[COMPLETE] All Stages 1->8 passed! Proceed with customer acquisition & weekly `real audit` runs.")
 
 
 def cmd_init(args) -> int:

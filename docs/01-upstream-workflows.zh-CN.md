@@ -1,3 +1,5 @@
+[English](./01-upstream-workflows.md) · **简体中文**
+
 # 上游开源项目原生工作流拆解图鉴（GitHub 锚定版）
 
 本文拆解 [`upstream.lock.json`](../upstream.lock.json) 锚定的全部开源项目的**真实源码工作流（`SKILL.md`、子命令与脚本）**。  

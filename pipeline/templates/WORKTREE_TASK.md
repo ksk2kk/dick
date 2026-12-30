@@ -1,22 +1,22 @@
-# Worktree 子任务与交接卡
+# Worktree Slice & Handoff Card
 
-- **唯一任务来源**：`<Issue 编号或 Ticket 文件路径>`
-- **负责 Agent / Worktree 路径 / 分支名**：`<agent-name> / ../wt-<slug> / feat/<slug>`
-- **允许修改的文件或目录**：`<精确列表>`
-- **严禁触碰的共享边界**：`数据库迁移目录 / 公共基础组件 / 全局鉴权 / CONSTRAINTS.md / CI 配置`
-- **本 Worktree 独立运行环境**：`PORT=<3101>  DATABASE_URL=<独立测试库>`
-- **提交规则**：仅提交到本分支 `feat/<slug>`，**严禁合并或推送到 `main`**
+- **Single Source of Truth**: `<Issue URL or Ticket file path>`
+- **Assigned Agent / Worktree Path / Branch**: `<agent-name> / ../wt-<slug> / feat/<slug>`
+- **Allowed Files / Modules**: `<explicit allowlist>`
+- **Off-Limits Shared Boundaries**: `DB migrations / shared UI primitives / global auth / CONSTRAINTS.md / CI configs`
+- **Isolated Runtime Environment**: `PORT=<3101>  DATABASE_URL=<isolated test DB>`
+- **Commit Rule**: Commit only to `feat/<slug>`; **never auto-merge or push to `main`**
 
-## 目标与公共接缝（Seam）验收
-- [ ] 需求切片 1 → 验证方式：
-- [ ] 需求切片 2 → 验证方式：
-- **必跑验收命令**：`npm run typecheck && npm run lint && npm test && python3 scripts/floor_and_diff_guard.py --base main`
+## Objectives & Public Seam Acceptance
+- [ ] Slice 1 → Verification:
+- [ ] Slice 2 → Verification:
+- **Mandatory Verification Command**: `npm run typecheck && npm run lint && npm test && python3 scripts/floor_and_diff_guard.py --base main`
 
-## 循环熔断上限
-- 独立审查（双轴 + Codex 跨厂商）最多 **2 轮**；第 3 次同类分歧立即停手写入下方「待人工拍板」。
+## Loop Circuit Breaker
+- Independent review (two-axis + optional cross-model) capped at **2 rounds**; escalate to human on 3rd recurrence.
 
-## 交接记录（完工或熔断时必填，保持 4–6 行极简）
-- **实际改动摘要**：
-- **本轮新鲜验证命令与退出码**：
-- **未完成项 / `UNKNOWN`**：
-- **待人工拍板项**：
+## Handoff Summary (4–6 concise lines upon completion or block)
+- **Changes Made**:
+- **Fresh Verification Commands & Exit Codes**:
+- **Unfinished / `UNKNOWN` Items**:
+- **Decisions Needed from Human**:

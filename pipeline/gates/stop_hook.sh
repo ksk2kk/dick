@@ -114,12 +114,12 @@ fi
 # Circuit breaker: prevent infinite overnight loops if already intercepted once
 if [ "$ACTIVE" = "true" ]; then
   if [ "$PROTOCOL" = "agent-plugins" ]; then
-    python3 -c 'import json; print(json.dumps({"decision":"approve","systemMessage":"验证仍未通过，已触发单轮熔断停止重复拦截，请人工复核；CI门禁继续生效。"}, ensure_ascii=False))'
+    python3 -c 'import json; print(json.dumps({"decision":"approve","systemMessage":"Verification still failing after one retry; circuit breaker tripped to avoid infinite loop. Human review required; CI merge gates remain enforced."}))'
   else
-    python3 -c 'import json; print(json.dumps({"systemMessage":"验证仍未通过，已触发单轮熔断停止重复拦截，请人工复核；CI门禁继续生效。"}, ensure_ascii=False))'
+    python3 -c 'import json; print(json.dumps({"systemMessage":"Verification still failing after one retry; circuit breaker tripped to avoid infinite loop. Human review required; CI merge gates remain enforced."}))'
   fi
   exit 0
 fi
 
-SUMMARY="$(printf '验证未通过，严禁声明已完成！请修复真实问题，禁止通过删改测试、加 ignore 或放宽配置蒙混过关：\n'; tail -n 80 "$LOG")"
+SUMMARY="$(printf 'Verification failed. Do NOT claim completion! Fix the root cause without deleting tests, adding ignore suppressions, or weakening lint/CI configs:\n'; tail -n 80 "$LOG")"
 emit_block "$SUMMARY"

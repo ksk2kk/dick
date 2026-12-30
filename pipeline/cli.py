@@ -4,13 +4,13 @@ Unified `/dick` 1-to-8 Open-Source Pipeline CLI (`pipeline/cli.py` / `./dick-pip
 Zero hardcoded machine paths. Driven entirely by `upstream.lock.json`.
 
 Commands:
-  setup [--all]                    One-shot open-source install: sync pinned GitHub upstreams,
+  setup [--all] [--latest]         One-shot open-source install: sync pinned GitHub upstreams,
                                    build local reference pool, and register `/dick` globally
   sync [--all] [--latest]          Sync pinned GitHub upstream repositories from upstream.lock.json
   build-bundle                     Build conflict-free sub-skills reference symlinks in pipeline/curated-skills/
   status                           Check /dick registration, pinned upstreams, sub-skills pool, and gates
   stages [--stage 1..8]            Print the 1-to-8 Idea-to-Money pipeline & anchored GitHub links
-  bootstrap <target-dir> [--force] [--with-claude-hook]
+  bootstrap <target-dir> [--lang en|zh-CN] [--force] [--with-claude-hook]
                                    Inject AGENTS.md, CLAUDE.md, CONSTRAINTS.md, .worktreeinclude,
                                    FRONTEND_BRIEF.md, WORKTREE_TASK.md, and deterministic gate scripts
   gate <target-dir> [--base main]  Run deterministic Floor/Diff Guard + Real Audit Scan on target repo
@@ -64,93 +64,93 @@ def iter_curated_skills(lock: dict):
 STAGES = [
     {
         "stage": 1,
-        "name": "意图诊断、商业变现与产品形态裁决 (Idea → Form & Money)",
+        "name": "Idea Triage, Monetization & Product Form Decision",
         "anchors": [
             "whawkinsiv/solo-founder-skills (`is-this-an-app`, `validate`, `pricing`)",
         ],
-        "flow": "对原始想法跑 14 维形态矩阵 -> 一次提 ≤4 问（每问带推荐方案：谁掏钱、最佳承载形态、怎么收第一笔钱、砍掉哪些$0虚荣功能）-> 落盘 .dick/01-product-brief.md。",
-        "gate": "[暂停点 #1] 用户拍板形态与收费模式；.dick/01-product-brief.md 已落盘。",
+        "flow": "Score raw idea on 14-dimension form matrix -> ask <=4 focused questions (each with a recommended default: buyer, product form, first-dollar payment channel, $0 vanity features to cut) -> write .dick/01-product-brief.md.",
+        "gate": "[Checkpoint #1] User confirms product form & monetization; .dick/01-product-brief.md written (0 code edits).",
     },
     {
         "stage": 2,
-        "name": "深度拷问、领域建模、架构 Spec 与量化约束底座 (Architecture & Spec)",
+        "name": "Design-Tree Grilling, Domain Modeling, Spec & Quality Constraints",
         "anchors": [
             "mattpocock/skills (`grill-with-docs`, `to-spec`, `to-tickets`)",
-            "Fission-AI/OpenSpec (`openspec-propose`, 存量项目二选一)",
+            "Fission-AI/OpenSpec (`openspec-propose`, brownfield alternative)",
             "addyosmani/agent-skills (`constraint-driven-development`)",
             "ksk2kk/real (`rules.md`)",
         ],
-        "flow": "Frontier决策树追问架构边界 -> 写 GLOSSARY.md 与 ADR -> 产出 docs/SPEC.md（预锁死公共测试接缝 Seam）与垂直切片工单 -> dick-pipe bootstrap 注入 CONSTRAINTS.md、AGENTS.md 与 4 套门禁脚本。",
-        "gate": "[暂停点 #2] 用户确认架构、Seams 与切片清单；AGENTS.md + CONSTRAINTS.md + docs/SPEC.md 已落盘。",
+        "flow": "Interview open frontier architecture decisions -> write GLOSSARY.md & ADRs -> write docs/SPEC.md locking public test Seams & tracer-bullet tickets -> bootstrap CONSTRAINTS.md, AGENTS.md, and 4 deterministic gates.",
+        "gate": "[Checkpoint #2] User approves architecture, public Seams & slice tickets; AGENTS.md + CONSTRAINTS.md + docs/SPEC.md on disk.",
     },
     {
         "stage": 3,
-        "name": "前端视觉定向、真素材盘点与首屏冷审 (Visual Direction · 无 UI 自动跳过)",
+        "name": "Frontend Visual Direction, Real Material Inventory & Hero Review (skipped on --skip-ui)",
         "anchors": [
-            "Nutlope/hallmark (新落地页/官网)",
-            "alchaincyf/huashu-design (中文3方向真稿&多媒介)",
-            "pbakaus/impeccable (存量界面&工作台)",
+            "Nutlope/hallmark (greenfield landing/marketing sites)",
+            "alchaincyf/huashu-design (3-direction visual comps & multi-media)",
+            "pbakaus/impeccable (existing UI & Operate dashboards)",
             "anthropics/skills (`frontend-design`)",
         ],
-        "flow": "填 docs/FRONTEND_BRIEF.md（真参考图 + 真素材清单 + 全量交互5态映射表，不做的按钮直接隐藏）-> 先出首屏或 3 个候选方向真实渲染截图。",
-        "gate": "[暂停点 #3] 0编造假数据/假Logo；首屏/候选方向真实渲染截图获拍板。",
+        "flow": "Complete docs/FRONTEND_BRIEF.md (real references, real assets, full 5-state UI interaction table; hide out-of-scope buttons) -> render & screenshot Hero or 3 distinct visual directions before building full pages.",
+        "gate": "[Checkpoint #3] Zero invented testimonials/logos/metrics; Hero/direction screenshot approved by user.",
     },
     {
         "stage": 4,
-        "name": "极简架构编码、公共接缝 TDD 与多 Worktree 并行建造 (Build Loop)",
+        "name": "Minimal Coding, Public-Seam TDD & Parallel Worktree Construction",
         "anchors": [
             "DietrichGebert/ponytail (`ponytail`)",
             "mattpocock/skills (`implement`, `tdd`)",
             "addyosmani/agent-skills (`doubt-driven-development`)",
             "ksk2kk/real (`SHIT.md`, `real_sleep`)",
         ],
-        "flow": "过 ponytail 6问极简漏斗 -> 只在公共 Seam 做垂直 Red->Green -> 高危模块中途证伪挑刺 -> 多分支并行跑完由 worktree_merge_verify.py 串行合入验证。",
-        "gate": "全部切片提交就绪，自动直通 Stage 5。",
+        "flow": "Apply ponytail 6-step subtraction funnel -> vertical-slice Red->Green strictly at agreed public Seams -> adversarial doubt review on high-stakes logic -> sequential worktree_merge_verify.py integration.",
+        "gate": "All vertical slices implemented and committed; auto-advances to Stage 5.",
     },
     {
         "stage": 5,
-        "name": "确定性反偷懒硬拦截 (Deterministic Anti-Slop Gate)",
+        "name": "Deterministic Anti-Slop Hard Gate (Exit-Code Enforcement)",
         "anchors": [
             "obra/superpowers (`verification-before-completion`)",
             "addyosmani/agent-skills (`floor-guard` contract -> `floor_and_diff_guard.py`)",
         ],
-        "flow": "本轮真实执行完整 typecheck/lint/test/build + dick-pipe gate 扫 ignore/skip/删断言/TODO/密钥/伪装提交 + 修Bug跑 Red-Green-Revert 反证。",
-        "gate": "dick_state.py 机械校验 floor_and_diff_guard.py 退出码 0，自动直通 Stage 6。",
+        "flow": "Run fresh typecheck/lint/test/build in current turn + dick-pipe gate scanning for suppressions, skipped tests, assertion drops, TODOs, secrets, and disguised commits + Red-Green-Revert proof for bug fixes.",
+        "gate": "dick_state.py mechanically verifies floor_and_diff_guard.py exits 0; auto-advances to Stage 6.",
     },
     {
         "stage": 6,
-        "name": "前端反 AI 味精修与真浏览器狗粮验收 (Craft & Real Browser Dogfood)",
+        "name": "Anti-AI-Slop UI Hardening & Real-Browser Dogfooding",
         "anchors": [
             "pbakaus/impeccable (`audit`, `critique`, `harden`, `polish`)",
             "EveryInc/compound-engineering-plugin (`ce-dogfood`)",
             "addyosmani/agent-skills (`browser-testing-with-devtools`)",
             "anthropics/skills (`webapp-testing`)",
         ],
-        "flow": "清零确定性反AI味规则并用 harden 补齐空/错/溢出/焦点5态 -> 起真实本地服务驱动真浏览器走完注册/核心功能/付费全路径，输出 .dick/06-dogfood-report.md。",
-        "gate": "真浏览器场景全 Pass 且自动化测试套件全绿，自动直通 Stage 7。",
+        "flow": "Clear deterministic UI & a11y rules and harden all 5 UI edge states -> boot local server and drive real browser across signup, core action, and checkout flows -> write .dick/06-dogfood-report.md.",
+        "gate": "Both real-browser matrix AND automated test suite green; auto-advances to Stage 7.",
     },
     {
         "stage": 7,
-        "name": "双轴盲审、红蓝对抗与真卡收款上线核验 (Pre-Prod & Real Payment Gate)",
+        "name": "Two-Axis Blind Review, Red/Blue Gate & Real-Card Go-Live Verification",
         "anchors": [
             "mattpocock/skills (`code-review`)",
             "ksk2kk/real (`real ship`)",
             "whawkinsiv/solo-founder-skills (`go-live`, `secure`)",
-            "openai/codex-plugin-cc (`/codex:review`, 可选跨厂商盲审)",
+            "openai/codex-plugin-cc (`/codex:review`, optional cross-vendor audit)",
         ],
-        "flow": "两只读子代理盲审 Standards轴+Spec轴 -> real ship 红蓝双队（含5分钟回滚+备份真恢复）-> go-live 核验无痕新号核心流、真卡实付1笔并退款、双号数据隔离，输出 .dick/07-ship-gate.md。",
-        "gate": "[暂停点 #4] .dick/07-ship-gate.md 达成 VERDICT: GO，完成生产部署与真卡首单收退款验证。",
+        "flow": "Spawn 2 fresh read-only subagents for Standards + Spec review -> run real ship Red/Blue audit (<5m rollback + tested backup restore) -> run go-live stranger flow, real card payment + refund, and 2-account data isolation -> write .dick/07-ship-gate.md.",
+        "gate": "[Checkpoint #4] .dick/07-ship-gate.md records VERDICT: GO and production payment + refund verified.",
     },
     {
         "stage": 8,
-        "name": "赚钱闭环：产品定位、转化优化与前 10 个付费客户 (Monetization & Growth)",
+        "name": "Monetization Loop: Positioning, CRO & First 10 Paying Customers",
         "anchors": [
             "coreyhaines31/marketingskills (`product-marketing`, `copywriting`, `cro`, `ai-seo`, `launch`)",
             "whawkinsiv/solo-founder-skills (`first-customers`, `pricing`)",
-            "ksk2kk/real (`real audit` 每周抗腐化巡检)",
+            "ksk2kk/real (`real audit` weekly anti-rot hygiene)",
         ],
-        "flow": "生成 .agents/product-marketing.md -> 优化落地页文案/付费墙/AI-SEO与3项核心收入埋点 -> 产出 .dick/08-money-playbook.md（前10单精准鱼塘、破冰成品文案、首发清单与每周 real audit 计划）。",
-        "gate": "线上收款链路就绪 + .dick/08-money-playbook.md 交付执行。",
+        "flow": "Generate .agents/product-marketing.md -> tune landing copy, paywall CRO, AI-SEO schema & 3 core revenue metrics -> deliver .dick/08-money-playbook.md (target communities, outreach copy, launch directories, weekly real audit).",
+        "gate": "Live revenue funnel active + .dick/08-money-playbook.md delivered.",
     },
 ]
 
@@ -163,7 +163,6 @@ def global_skill_roots():
         home / ".claude" / "skills",
         home / ".codex" / "skills",
     ]
-    # Include ~/.agents/skills always; include tool-specific ones if their parent dot-folder exists
     out = []
     for idx, c in enumerate(candidates):
         if idx == 0 or c.parent.exists():
@@ -187,7 +186,7 @@ def cmd_build_bundle(_args) -> int:
 
     valid_names = {s["name"] for s in skills}
     for existing in list(CURATED_DIR.iterdir()):
-        if existing.name == "index.json":
+        if existing.name in ("index.json", ".gitkeep"):
             continue
         if existing.name not in valid_names:
             if existing.is_symlink() or existing.is_file():
@@ -288,9 +287,9 @@ def cmd_stages(args) -> int:
     selected = [s for s in STAGES if args.stage is None or s["stage"] == args.stage]
     for s in selected:
         print(f"\n==================== Stage {s['stage']}: {s['name']} ====================")
-        print(f"  GitHub 锚定 : {', '.join(s['anchors'])}")
-        print(f"  执行管线    : {s['flow']}")
-        print(f"  准出门禁    : {s['gate']}")
+        print(f"  GitHub Anchors : {', '.join(s['anchors'])}")
+        print(f"  Workflow       : {s['flow']}")
+        print(f"  Exit Gate      : {s['gate']}")
     return 0
 
 
@@ -302,13 +301,14 @@ def cmd_bootstrap(args) -> int:
     scripts_dir.mkdir(exist_ok=True)
     docs_dir.mkdir(exist_ok=True)
 
+    suffix = ".zh-CN.md" if args.lang == "zh-CN" else ".md"
     copies = [
-        (TEMPLATES_DIR / "AGENTS.md", target / "AGENTS.md"),
+        (TEMPLATES_DIR / f"AGENTS{suffix}", target / "AGENTS.md"),
         (TEMPLATES_DIR / "CLAUDE.md", target / "CLAUDE.md"),
         (TEMPLATES_DIR / "CONSTRAINTS.md", target / "CONSTRAINTS.md"),
         (TEMPLATES_DIR / ".worktreeinclude", target / ".worktreeinclude"),
-        (TEMPLATES_DIR / "FRONTEND_BRIEF.md", docs_dir / "FRONTEND_BRIEF.md"),
-        (TEMPLATES_DIR / "WORKTREE_TASK.md", docs_dir / "WORKTREE_TASK.md"),
+        (TEMPLATES_DIR / f"FRONTEND_BRIEF{suffix}", docs_dir / "FRONTEND_BRIEF.md"),
+        (TEMPLATES_DIR / f"WORKTREE_TASK{suffix}", docs_dir / "WORKTREE_TASK.md"),
         (GATES_DIR / "floor_and_diff_guard.py", scripts_dir / "floor_and_diff_guard.py"),
         (GATES_DIR / "stop_hook.sh", scripts_dir / "stop_hook.sh"),
         (GATES_DIR / "verify_regression.sh", scripts_dir / "verify_regression.sh"),
@@ -350,7 +350,7 @@ def cmd_bootstrap(args) -> int:
         else:
             skipped.append(".claude/settings.json")
 
-    print(f"Bootstrapped {target}:")
+    print(f"Bootstrapped {target} (lang={args.lang}):")
     print(f"  Created/Updated ({len(written)}): {', '.join(written) or 'none'}")
     if skipped:
         print(f"  Skipped existing ({len(skipped)}, pass --force to overwrite): {', '.join(skipped)}")
@@ -393,6 +393,7 @@ def main(argv=None) -> int:
 
     p_bs = sub.add_parser("bootstrap", help="Inject anti-slop gates and templates into a target project")
     p_bs.add_argument("target", help="Target project directory")
+    p_bs.add_argument("--lang", choices=["en", "zh-CN"], default="en", help="Template language (default: en)")
     p_bs.add_argument("--force", action="store_true", help="Overwrite existing template/gate files")
     p_bs.add_argument("--with-claude-hook", action="store_true", help="Also write .claude/settings.json Stop hook")
 

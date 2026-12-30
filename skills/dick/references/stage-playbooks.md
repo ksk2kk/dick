@@ -1,98 +1,100 @@
-# `/dick` 1→8 各阶段标准交付物模板（按需查阅）
+**English** · [简体中文](./stage-playbooks.zh-CN.md)
 
-本文提供 `dick_state.py advance` 机械校验的 4 份核心检查点文档模板。只在实际写入对应阶段产物时查阅本节。
+# `/dick` Stage 1→8 Deliverable Templates (On-Demand Reference)
+
+These 4 checkpoint templates match the mechanical checks in `dick_state.py advance`. Read only the template needed for your current stage.
 
 ---
 
-## Stage 1 准出模板：`.dick/01-product-brief.md`
+## Stage 1 Deliverable: `.dick/01-product-brief.md`
 
 ```markdown
-# 产品形态与变现裁决单
+# Product Form & Monetization Brief
 
-- **原始想法**：
-- **目标买单用户与唯一核心痛点**：
-- **14 维矩阵推荐形态**：<极简 Web 应用 / 微信小程序 / 浏览器插件 / CLI / Agent Skill / 自动化脚本>（附关键维度得分理由）
-- **首日变现模型与收款通道**：<订阅 $X/月 | 买断 $X | 按量充值> · <Stripe / Paddle / 微信支付 / App Store IAP>
-- **本期唯一核心功能（MVP 必做）**：
-- **本期坚决砍掉的 $0 虚荣副功能（Out of Scope）**：
-  - 砍掉项 1：
-  - 砍掉项 2：
+- **Raw Idea**:
+- **Paying Customer & #1 Painful Job**:
+- **14-Dimension Matrix Form Verdict**: <Lean Web App / Mini-Program / Browser Extension / CLI / Agent Skill / Automation> (key dimension drivers)
+- **Day-1 Pricing & Payment Channel**: <$X/mo Subscription | $X One-Time | Usage Credit> · <Stripe / Paddle / App Store IAP / WeChat-Alipay>
+- **Single Core Monetizable Loop (In-Scope MVP)**:
+- **Cut $0 Vanity Features (Out of Scope)**:
+  - Cut 1:
+  - Cut 2:
 ```
 
 ---
 
-## Stage 6 准出模板：`.dick/06-dogfood-report.md`
+## Stage 6 Deliverable: `.dick/06-dogfood-report.md`
 
 ```markdown
-# 前端反 AI 味与真浏览器狗粮验收报告
+# Anti-AI-Slop UI & Real-Browser Dogfood Report
 
-- **确定性 UI 检查工具与结果**：<impeccable audit/harden 或 hallmark sloplint --render，0 FAIL>
-- **多屏幕宽度与 5 态核验**：
-  - [x] 桌面端 (1280/1440) & 移动端 (375/390) 无横向溢出
-  - [x] 加载态 / 空数据态 / 接口错误态 / 超长文本溢出 / 键盘 `:focus-visible` 全部就绪
-  - [x] 0 编造客户评价、0 虚构统计数字、0 假 Logo 墙、0 点不动的悬空假按钮
-- **真浏览器核心链路实测矩阵**：
-  | 场景 | 操作路径 | 结果 (Pass/Fixed) | 截图/证据路径 |
+- **Deterministic UI Check & Verdict**: <impeccable audit/harden or hallmark sloplint --render, 0 FAIL>
+- **Multi-Width & 5-State Verification**:
+  - [x] Desktop (1280/1440) & Mobile (375/390) zero horizontal overflow
+  - [x] Loading / Empty / Error / Long-text overflow / Keyboard `:focus-visible` states verified
+  - [x] 0 fabricated testimonials, 0 invented metrics, 0 fake logo walls, 0 un-wired dead buttons
+- **Real-Browser End-to-End Matrix**:
+  | Scenario | Journey | Result (Pass/Fixed) | Screenshot / Evidence |
   |---|---|---|---|
-  | 1. 陌生访客首屏理解与注册 | | Pass | |
-  | 2. 核心价值动作端到端执行 | | Pass | |
-  | 3. 付费触发与结算跳转 | | Pass | |
-- **自动化测试套件同步运行结果**：`<真实测试命令与 N/N Pass 输出>`
+  | 1. Stranger landing comprehension & sign-up | | Pass | |
+  | 2. Core value action end-to-end | | Pass | |
+  | 3. Paywall / checkout trigger | | Pass | |
+- **Simultaneous Automated Test Suite Output**: `<exact command & N/N Pass result>`
 ```
 
 ---
 
-## Stage 7 准出模板：`.dick/07-ship-gate.md`
+## Stage 7 Deliverable: `.dick/07-ship-gate.md`
 
-> 注意：只有全部 P0 清零且满足下表后，才可写明 `VERDICT: GO`（`dick_state.py` 机械校验该字段）。
+> Note: Write `VERDICT: GO` only after zero P0 issues remain (`dick_state.py` enforces this string mechanically).
 
 ```markdown
-# 上线前双轴盲审 + 红蓝对抗 + Go-Live 收款门禁报告
+# Pre-Prod Two-Axis Review + Red/Blue Audit + Go-Live Payment Gate
 
-- **基准分支与锁定 HEAD SHA**：`<git rev-parse HEAD>`
+- **Base Branch & Pinned HEAD SHA**: `<git rev-parse HEAD>`
 
-## 1. 双轴独立盲审（Standards 轴 & Spec 轴）+ 跨厂商复核
-- **Standards 轴结论**：<0 阻塞违例>
-- **Spec 轴逐条核对结论**：<全部需求已实现，0 漏做，0 夹带私货>
-- **跨厂商模型审 Diff（如启用 Codex）**：<轮次 ≤ 2，结论>
+## 1. Two-Axis Blind Review (Standards + Spec) & Cross-Model Check
+- **Standards Axis**: <0 blocking violations>
+- **Spec Axis Line-by-Line**: <100% requirements met, 0 missing, 0 scope creep>
+- **Cross-Vendor Diff Audit (if run)**: <rounds <= 2, outcome>
 
-## 2. `real ship` 红蓝双队门禁
-- **红队（资损/越权/注入/竞态/被删守护不变量）**：<0 P0>
-- **蓝队（配置 fail-fast / 前向兼容迁移 / 超时降级 / 探针告警）**：<Pass>
-- **5 分钟内回滚具体命令**：`<写明真实可执行的回滚操作>`
-- **数据库自动备份与测试库真实恢复验证记录**：`<恢复演练时间与结果>`
+## 2. `real ship` Red / Blue Gate
+- **Red Team (financial loss / auth bypass / injection / races / deleted invariants)**: <0 P0>
+- **Blue Team (fail-fast config / forward-compatible migration / timeouts / probes)**: <Pass>
+- **Under-5-Minute Rollback Command**: `<exact executable rollback command>`
+- **Automated Backup & Test-Restore Proof**: `<timestamp & restore verification result>`
 
-## 3. `go-live` 商业收款死线
-- [x] 全新无痕窗口陌生人完整走通核心流程
-- [x] 核心链路 1 条自动化冒烟测试已入库并跑绿
-- [x] 真卡/真实支付渠道实付 1 笔并成功走通退款
-- [x] 注册 A/B 两个独立测试账号实测数据严格隔离（零跨号读写越权）
-- [x] 生产自定义域名 HTTPS 正常，错误监控与宕机告警已连通
+## 3. `go-live` Commercial Showstoppers
+- [x] Stranger completes core flow in a fresh incognito window
+- [x] One automated smoke test committed and green
+- [x] Real payment made with a real card and refunded successfully
+- [x] Two independent accounts (A vs. B) verified strictly isolated (zero cross-tenant read/write)
+- [x] Production custom-domain HTTPS, error tracking, and uptime alert verified
 
 VERDICT: GO
 ```
 
 ---
 
-## Stage 8 准出模板：`.dick/08-money-playbook.md`
+## Stage 8 Deliverable: `.dick/08-money-playbook.md`
 
 ```markdown
-# 首周赚钱与前 10 个付费客户作战单
+# First-Week Revenue & First 10 Paying Customers Playbook
 
-## 1. 线上漏斗与三项核心收入埋点
-- **埋点就绪**：访问量 (Visits) · 注册/付费转化 (Conversions) · 来源渠道 (Referrer/UTM)
-- **落地页与付费墙 CRO / AI-SEO 检查**：Title/Meta/OG 图/JSON-LD Schema 已上线，CTA 文案与价值主张对齐 `.agents/product-marketing.md`
+## 1. Live Funnel & 3 Core Revenue Metrics
+- **Tracked**: Visits · Sign-ups / Purchases · Acquisition Source (Referrer / UTM)
+- **Landing & Paywall CRO / AI-SEO**: Title, Meta, OG image, JSON-LD Schema, and CTA aligned with `.agents/product-marketing.md`
 
-## 2. 前 10 个真实付费客户手工破冰清单（`first-customers`）
-- **精准目标鱼塘 Top 3**（具体社区/群组/名录/关键词）：
+## 2. Manual First-10-Customers Outreach Plan (`first-customers`)
+- **Top 3 High-Intent Communities / Channels**:
   1.
   2.
   3.
-- **直接可发的破冰私信 / 首发帖成品文案**：
-  > <零自嗨、直击单一痛点与具体结果的成品文案>
-- **首发与目录提交清单**（Product Hunt / 垂直导航站 / V2EX / 即刻 / 小红书 / X）：
+- **Ready-to-Send Direct Outreach / Launch Post Copy**:
+  > <zero-fluff copy anchored to the single painful problem and concrete outcome>
+- **Launch & Directory Submission Checklist**:
 
-## 3. 首周每日巡检与长期抗腐化纪律
-- **首周每日必看 3 件事**：新报错日志、注册/支付漏斗是否走完、站点在线率
-- **长期抗腐化**：每周跑 1 次 `real audit`；同类 Bug 出现第 2 次立刻写入 `CONSTRAINTS.md` 脚本或 Lint；根 `AGENTS.md` 严控 ≤ 150 行。
+## 3. Week-1 Daily Cadence & Anti-Rot Hygiene
+- **Check Daily (Week 1)**: New error logs, sign-up/payment completion rate, uptime status
+- **Long-Term Anti-Rot**: Weekly `real audit`; any bug class seen twice becomes a `CONSTRAINTS.md` script/lint rule; keep root `AGENTS.md` <= 150 lines.
 ```
