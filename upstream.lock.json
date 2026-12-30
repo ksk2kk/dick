@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0.0",
+  "pinned_at": "2026-12-30",
+  "description": "Canonical GitHub repository anchors (URL + verified commit SHA + license + cherry-picked skill subpaths) for the /dick 1-to-8 pipeline. All pipeline-core upstreams are permissive MIT or Apache-2.0.",
+  "repositories": [
+    {
+      "slug": "whawkinsiv/solo-founder-skills",
+      "author": "William Hawkins IV (@whawkinsiv)",
+      "url": "https://github.com/whawkinsiv/solo-founder-skills",
+      "git_url": "https://github.com/whawkinsiv/solo-founder-skills.git",
+      "commit": "aae41a9810ff9e99c0187535963894db2c9778f2",
+      "license": "MIT",
+      "category": "05-launch-and-growth",
+      "role": "pipeline-core",
+      "stages": [1, 3, 6, 7, 8],
+      "contribution": "14维产品形态裁决(is-this-an-app)、需求验证(validate)、定价(pricing)、真卡收退款与备份恢复上线死线(go-live)、双号隔离(secure)、前10单获客(first-customers)",
+      "skills": [
+        {"name": "is-this-an-app", "subpath": "skills/is-this-an-app", "stages": "Stage 1"},
+        {"name": "validate", "subpath": "skills/validate", "stages": "Stage 1"},
+        {"name": "pricing", "subpath": "skills/pricing", "stages": "Stage 1/8"},
+        {"name": "beautify", "subpath": "skills/beautify", "stages": "Stage 3/6"},
+        {"name": "go-live", "subpath": "skills/go-live", "stages": "Stage 7"},
+        {"name": "secure", "subpath": "skills/secure", "stages": "Stage 7"},
+        {"name": "first-customers", "subpath": "skills/first-customers", "stages": "Stage 8"}
+      ]
+    },
+    {
+      "slug": "mattpocock/skills",
+      "author": "Matt Pocock (@mattpocock)",
+      "url": "https://github.com/mattpocock/skills",
+      "git_url": "https://github.com/mattpocock/skills.git",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "license": "MIT",
+      "category": "01-core",
+      "role": "pipeline-core",
+      "stages": [2, 4, 7],
+      "contribution": "设计树Frontier逐轮拷问(grill-with-docs/grilling)、领域建模(domain-modeling)、公共接缝Spec与垂直切片工单(to-spec/to-tickets)、接缝TDD(implement/tdd)、规范+Spec双轴盲审(code-review)",
+      "skills": [
+        {"name": "grill-with-docs", "subpath": "skills/engineering/grill-with-docs", "stages": "Stage 2"},
+        {"name": "grilling", "subpath": "skills/productivity/grilling", "stages": "Stage 2"},
+        {"name": "domain-modeling", "subpath": "skills/engineering/domain-modeling", "stages": "Stage 2"},
+        {"name": "to-spec", "subpath": "skills/engineering/to-spec", "stages": "Stage 2"},
+        {"name": "to-tickets", "subpath": "skills/engineering/to-tickets", "stages": "Stage 2"},
+        {"name": "implement", "subpath": "skills/engineering/implement", "stages": "Stage 4"},
+        {"name": "tdd", "subpath": "skills/engineering/tdd", "stages": "Stage 4"},
+        {"name": "code-review", "subpath": "skills/engineering/code-review", "stages": "Stage 7"}
+      ]
+    },
+    {
+      "slug": "Fission-AI/OpenSpec",
+      "author": "Fission-AI",
+      "url": "https://github.com/Fission-AI/OpenSpec",
+      "git_url": "https://github.com/Fission-AI/OpenSpec.git",
+      "commit": "7c853de78c51fc31a2728296f38eae754b9798d5",
+      "license": "MIT",
+      "category": "04-spec-driven",
+      "role": "pipeline-core",
+      "stages": [2, 4, 5],
+      "contribution": "存量成熟项目的轻量规格变更流(proposal/specs/design/tasks)与严格的规划期零代码修改边界",
+      "skills": [
+        {"name": "openspec-propose", "subpath": "skills/openspec-propose", "stages": "Stage 2"},
+        {"name": "openspec-apply-change", "subpath": "skills/openspec-apply-change", "stages": "Stage 4"},
+        {"name": "openspec-verify-change", "subpath": "skills/openspec-verify-change", "stages": "Stage 5"}
+      ]
+    },
+    {
+      "slug": "addyosmani/agent-skills",
+      "author": "Addy Osmani (@addyosmani)",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "git_url": "https://github.com/addyosmani/agent-skills.git",
+      "commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "license": "MIT",
+      "category": "03-anti-slop-engineering",
+      "role": "pipeline-core",
+      "stages": [2, 4, 5, 6],
+      "contribution": "量化CONSTRAINTS.md契约、Floor Guard防偷降标准、Ratchets棘轮机制、剥离作者推理的中途证伪审查(doubt-driven-development)、DevTools真浏览器测试",
+      "skills": [
+        {"name": "constraint-driven-development", "subpath": "skills/constraint-driven-development", "stages": "Stage 2/5"},
+        {"name": "doubt-driven-development", "subpath": "skills/doubt-driven-development", "stages": "Stage 4"},
+        {"name": "browser-testing-with-devtools", "subpath": "skills/browser-testing-with-devtools", "stages": "Stage 6"}
+      ]
+    },
+    {
+      "slug": "ksk2kk/real",
+      "author": "ksk2kk (@ksk2kk)",
+      "url": "https://github.com/ksk2kk/real",
+      "git_url": "https://github.com/ksk2kk/real.git",
+      "commit": "298b343b8433e1c0cf85ee1a5a4ddd8f67672fff",
+      "license": "MIT",
+      "category": "01-core",
+      "role": "pipeline-core",
+      "stages": [2, 3, 4, 7, 8],
+      "contribution": "证据优先工程纪律、前端全量交互盘点防假按钮、SHIT.md雷区台账、real_sleep托管、real ship红蓝双队只读上线门禁、real audit确定性安全扫描",
+      "skills": [
+        {"name": "real", "subpath": "skills/real", "stages": "Stage 2/3/4/7/8"}
+      ]
+    },
+    {
+      "slug": "Nutlope/hallmark",
+      "author": "Hassan El Mghari (@Nutlope) & Together AI",
+      "url": "https://github.com/Nutlope/hallmark",
+      "git_url": "https://github.com/Nutlope/hallmark.git",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "category": "02-frontend-design",
+      "role": "pipeline-core",
+      "stages": [3, 6],
+      "contribution": "16条反AI默认审美硬底线(The Floor)、50套主题发牌、强制真实素材、首屏先行冷审(Hero First)与8宽度sloplint --render检查",
+      "skills": [
+        {"name": "hallmark", "subpath": "skills/hallmark", "stages": "Stage 3/6"}
+      ]
+    },
+    {
+      "slug": "alchaincyf/huashu-design",
+      "author": "花叔 (@alchaincyf)",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "git_url": "https://github.com/alchaincyf/huashu-design.git",
+      "commit": "186aea4961e30b8104580717fddaa034828336b8",
+      "license": "MIT",
+      "category": "02-frontend-design",
+      "role": "pipeline-core",
+      "stages": [3, 8],
+      "contribution": "中文三方向真稿门（拒绝盲选风格）、事实与真品牌资产窄桥、polish.py逐屏原尺寸看图打磨与网页/原型/PPTX/图文多媒介交付",
+      "skills": [
+        {"name": "huashu-design", "subpath": ".", "stages": "Stage 3/8"}
+      ]
+    },
+    {
+      "slug": "pbakaus/impeccable",
+      "author": "Paul Bakaus (@pbakaus)",
+      "url": "https://github.com/pbakaus/impeccable",
+      "git_url": "https://github.com/pbakaus/impeccable.git",
+      "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "license": "Apache-2.0",
+      "category": "01-core",
+      "role": "pipeline-core",
+      "stages": [3, 6],
+      "contribution": "四表面模式(Persuade/Operate/Read/Experience)、63条确定性反AI味扫描及 shape/audit/critique/harden/polish 前端打磨体系",
+      "skills": [
+        {"name": "impeccable", "subpath": "plugin/skills/impeccable", "stages": "Stage 3/6"}
+      ]
+    },
+    {
+      "slug": "anthropics/skills",
+      "author": "Anthropic",
+      "url": "https://github.com/anthropics/skills",
+      "git_url": "https://github.com/anthropics/skills.git",
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "license": "Apache-2.0 (skills/frontend-design & skills/webapp-testing subdirectories)",
+      "category": "02-frontend-design",
+      "role": "pipeline-core",
+      "stages": [3, 6],
+      "contribution": "仅引用其独立Apache-2.0授权的 frontend-design（生成式排版去模板化）与 webapp-testing（Playwright双服务托管实测）两个子目录",
+      "skills": [
+        {"name": "frontend-design", "subpath": "skills/frontend-design", "stages": "Stage 3"},
+        {"name": "webapp-testing", "subpath": "skills/webapp-testing", "stages": "Stage 6"}
+      ]
+    },
+    {
+      "slug": "DietrichGebert/ponytail",
+      "author": "Dietrich Gebert (@DietrichGebert)",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "git_url": "https://github.com/DietrichGebert/ponytail.git",
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT",
+      "category": "03-anti-slop-engineering",
+      "role": "pipeline-core",
+      "stages": [4, 7],
+      "contribution": "最懒资深工程师6层减法漏斗（先问需不需要->复用仓库->标准库->已装包->最小Diff，绝不砍边界校验与安全）及 ponytail-review",
+      "skills": [
+        {"name": "ponytail", "subpath": "skills/ponytail", "stages": "Stage 4"},
+        {"name": "ponytail-review", "subpath": "skills/ponytail-review", "stages": "Stage 7"}
+      ]
+    },
+    {
+      "slug": "obra/superpowers",
+      "author": "Jesse Vincent (@obra)",
+      "url": "https://github.com/obra/superpowers",
+      "git_url": "https://github.com/obra/superpowers.git",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "category": "03-anti-slop-engineering",
+      "role": "pipeline-core",
+      "stages": [5],
+      "contribution": "仅单点摘取 verification-before-completion 完成证据铁律（无本轮新鲜命令输出严禁声称完成）与借口粉碎表",
+      "skills": [
+        {"name": "verification-before-completion", "subpath": "skills/verification-before-completion", "stages": "Stage 5"}
+      ]
+    },
+    {
+      "slug": "EveryInc/compound-engineering-plugin",
+      "author": "Every Inc.",
+      "url": "https://github.com/EveryInc/compound-engineering-plugin",
+      "git_url": "https://github.com/EveryInc/compound-engineering-plugin.git",
+      "commit": "0352f7cf2ca479365503629f964d7b67432e6375",
+      "license": "MIT",
+      "category": "03-anti-slop-engineering",
+      "role": "pipeline-core",
+      "stages": [6],
+      "contribution": "ce-dogfood Diff作用域真浏览器端到端走查、自动小修补回归测，以及“浏览器绿但单测红=未就绪”放行准则",
+      "skills": [
+        {"name": "ce-dogfood", "subpath": "skills/ce-dogfood", "stages": "Stage 6"}
+      ]
+    },
+    {
+      "slug": "coreyhaines31/marketingskills",
+      "author": "Corey Haines (@coreyhaines31)",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "git_url": "https://github.com/coreyhaines31/marketingskills.git",
+      "commit": "47035bbd89c1b472dc54c011189d234d68e9c234",
+      "license": "MIT",
+      "category": "05-launch-and-growth",
+      "role": "pipeline-core",
+      "stages": [8],
+      "contribution": "product-marketing共享定位底稿及 copywriting / cro / ai-seo / launch 产品上线获客与转化优化体系",
+      "skills": [
+        {"name": "product-marketing", "subpath": "skills/product-marketing", "stages": "Stage 8"},
+        {"name": "launch", "subpath": "skills/launch", "stages": "Stage 8"},
+        {"name": "copywriting", "subpath": "skills/copywriting", "stages": "Stage 8"},
+        {"name": "cro", "subpath": "skills/cro", "stages": "Stage 8"},
+        {"name": "ai-seo", "subpath": "skills/ai-seo", "stages": "Stage 8"}
+      ]
+    },
+    {
+      "slug": "openai/codex-plugin-cc",
+      "author": "OpenAI",
+      "url": "https://github.com/openai/codex-plugin-cc",
+      "git_url": "https://github.com/openai/codex-plugin-cc.git",
+      "commit": "db52e28f4d9ded852ab3942cea316258ae4ef346",
+      "license": "Apache-2.0",
+      "category": "03-anti-slop-engineering",
+      "role": "ecosystem-optional",
+      "stages": [7],
+      "contribution": "Claude Code 与 Codex 跨厂商审 Diff 插件（/codex:review 与 /codex:adversarial-review）",
+      "skills": []
+    },
+    {
+      "slug": "frankbria/ralph-claude-code",
+      "author": "Frank Bria (@frankbria)",
+      "url": "https://github.com/frankbria/ralph-claude-code",
+      "git_url": "https://github.com/frankbria/ralph-claude-code.git",
+      "commit": "02d7609eeaf78c924fd36fd0dd5ee6aea8fb39ea",
+      "license": "MIT",
+      "category": "06-multi-agent-and-loops",
+      "role": "ecosystem-optional",
+      "stages": [4],
+      "contribution": "带双条件退出检测、每小时限流、熔断器与沙箱成本上限的 Ralph 单任务干净上下文自治循环",
+      "skills": []
+    },
+    {
+      "slug": "garrytan/gstack",
+      "author": "Garry Tan (@garrytan)",
+      "url": "https://github.com/garrytan/gstack",
+      "git_url": "https://github.com/garrytan/gstack.git",
+      "commit": "c6a67fe2c4ac0c2654f3573db77e96920d28e376",
+      "license": "MIT",
+      "category": "03-anti-slop-engineering",
+      "role": "ecosystem-optional",
+      "stages": [1, 7],
+      "contribution": "/office-hours 零代码产品诊断门禁与 /review 实证触发路径CRITICAL硬阻断设计参考",
+      "skills": []
+    },
+    {
+      "slug": "github/spec-kit",
+      "author": "GitHub",
+      "url": "https://github.com/github/spec-kit",
+      "git_url": "https://github.com/github/spec-kit.git",
+      "commit": "571736d35db0f0611f2faf90bc0703f2eb632670",
+      "license": "MIT",
+      "category": "04-spec-driven",
+      "role": "ecosystem-optional",
+      "stages": [2],
+      "contribution": "规格驱动工具包(constitution -> specify -> plan -> tasks)可选参考",
+      "skills": []
+    },
+    {
+      "slug": "Leonxlnx/taste-skill",
+      "author": "Leon (@Leonxlnx)",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "git_url": "https://github.com/Leonxlnx/taste-skill.git",
+      "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+      "license": "MIT",
+      "category": "02-frontend-design",
+      "role": "ecosystem-optional",
+      "stages": [3],
+      "contribution": "前端审美与文案品味备选包",
+      "skills": []
+    },
+    {
+      "slug": "stablyai/orca",
+      "author": "Stably AI",
+      "url": "https://github.com/stablyai/orca",
+      "git_url": "https://github.com/stablyai/orca.git",
+      "commit": "a8c7560a55785257182247d9901cca5541c2ac1a",
+      "license": "MIT",
+      "category": "06-multi-agent-and-loops",
+      "role": "ecosystem-optional",
+      "stages": [4],
+      "contribution": "多 Agent 并行工作区编排客户端",
+      "skills": []
+    },
+    {
+      "slug": "pingdotgg/t3code",
+      "author": "Ping.gg",
+      "url": "https://github.com/pingdotgg/t3code",
+      "git_url": "https://github.com/pingdotgg/t3code.git",
+      "commit": "2093c11489739e0be73e97dfe2adf0ce3514dfff",
+      "license": "MIT",
+      "category": "06-multi-agent-and-loops",
+      "role": "ecosystem-optional",
+      "stages": [4],
+      "contribution": "多 Agent 协作编码客户端",
+      "skills": []
+    },
+    {
+      "slug": "gastownhall/beads",
+      "author": "Gastown Hall",
+      "url": "https://github.com/gastownhall/beads",
+      "git_url": "https://github.com/gastownhall/beads.git",
+      "commit": "0c7c59330f4d47d492923af2575eee1e7051941f",
+      "license": "MIT",
+      "category": "06-multi-agent-and-loops",
+      "role": "ecosystem-optional",
+      "stages": [2, 4],
+      "contribution": "面向 Coding Agent 的图结构任务记忆存储",
+      "skills": []
+    },
+    {
+      "slug": "generalaction/emdash",
+      "author": "General Action",
+      "url": "https://github.com/generalaction/emdash",
+      "git_url": "https://github.com/generalaction/emdash.git",
+      "commit": "5da4280a3144473bbb83305906cabe6038774876",
+      "license": "Apache-2.0",
+      "category": "06-multi-agent-and-loops",
+      "role": "ecosystem-optional",
+      "stages": [4],
+      "contribution": "多 Coding Agent 并行桌面运行环境",
+      "skills": []
+    },
+    {
+      "slug": "nimbalyst/nimbalyst",
+      "author": "Nimbalyst",
+      "url": "https://github.com/nimbalyst/nimbalyst",
+      "git_url": "https://github.com/nimbalyst/nimbalyst.git",
+      "commit": "4b1df791b2a83d3356b9ab0ccdb0eb3ce1425162",
+      "license": "MIT",
+      "category": "06-multi-agent-and-loops",
+      "role": "ecosystem-optional",
+      "stages": [4],
+      "contribution": "多会话 Agent 规划与知识管理客户端（原 Crystal）",
+      "skills": []
+    }
+  ]
+}

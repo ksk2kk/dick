@@ -1,0 +1,15 @@
+# Dynamically synced upstream GitHub caches (anchored via upstream.lock.json)
+/repos/
+/pipeline/curated-skills/*
+!/pipeline/curated-skills/.gitkeep
+
+# Local pipeline runtime state
+.dick/
+
+# Python / macOS / editor artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
+.idea/
+.vscode/
